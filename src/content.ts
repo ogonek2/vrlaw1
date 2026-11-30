@@ -47,8 +47,8 @@ export const site = {
   phoneDisplay: "+380 (96) 049 97 78",
   phoneTel: "+380960499778",
   phoneDigits: "380960499778",
-  email: "info@vrlawmediation.com",
-  domain: "vrlawmediation.com",
+  email: "mail@vrlaw1.com",
+  domain: "vrlaw1.com",
   city: "Київ",
   district: "Печерський район",
   locationLine: "Київ, Печерський район",
@@ -357,7 +357,7 @@ export function buildFormWhatsAppMessage(payload: {
     directionOptions.find((d) => d.value === payload.direction)?.label ||
     payload.direction;
   return [
-    "Заявка з сайту vrlawmediation.com",
+    "Заявка з сайту vrlaw1.com",
     `Ім’я: ${payload.name}`,
     `Телефон: ${payload.phone}`,
     `Напрям: ${directionLabel}`,

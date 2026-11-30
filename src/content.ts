@@ -27,6 +27,13 @@ export type Practice = {
   featured?: boolean;
 };
 
+/** Публічні ассети з урахуванням Vite base (для коректних шляхів на хостингу). */
+export function asset(path: string) {
+  const base = import.meta.env.BASE_URL || "/";
+  const clean = path.replace(/^\/+/, "");
+  return `${base}${clean}`;
+}
+
 export const site = {
   brandName: "Violetta Rohova",
   brandUa: "Віолетта Рогова",
@@ -41,9 +48,9 @@ export const site = {
   valuePromise:
     "Правовий захист, стратегічний підхід та ефективне вирішення складних спорів",
   supportLine: "На вашому боці в найважливіших життєвих ситуаціях",
-  logoMark: "/img/logo/VR_monogram.svg",
-  logoFull: "/img/logo/VR_logo_transparent.png",
-  logoOutlined: "/img/logo/VR_logo_vector_outlined.svg",
+  logoMark: asset("img/logo/VR_monogram.svg"),
+  logoFull: asset("img/logo/VR_logo_transparent.png"),
+  logoOutlined: asset("img/logo/VR_logo_vector_outlined.svg"),
   phoneDisplay: "+380 (96) 049 97 78",
   phoneTel: "+380960499778",
   phoneDigits: "380960499778",
@@ -126,7 +133,7 @@ export const practices: Practice[] = [
     summary:
       "Правовий захист військовозобов’язаних, військовослужбовців та членів їхніх сімей.",
     icon: "shield",
-    image: "/img/VR_Law_12_Images/01_viiskove_pravo_clean.jpg",
+    image: asset("img/practices/01_viiskove_pravo_clean.jpg"),
     featured: true,
     services: [
       "Правовий супровід проходження ВЛК та оскарження її постанов",
@@ -146,7 +153,7 @@ export const practices: Practice[] = [
     summary:
       "Захист нерухомості, земельних ділянок, бізнесу та корпоративних прав від протиправного посягання.",
     icon: "briefcase",
-    image: "/img/VR_Law_12_Images/02_zakhyst_vlasnosti_clean.jpg",
+    image: asset("img/practices/02_zakhyst_vlasnosti_clean.jpg"),
     featured: true,
     services: [
       "Протидія рейдерському захопленню нерухомості, земельних ділянок і бізнесу",
@@ -165,7 +172,7 @@ export const practices: Practice[] = [
     summary:
       "Захист у кримінальних провадженнях щодо економічних, корупційних і службових кримінальних правопорушень.",
     icon: "scale",
-    image: "/img/VR_Law_12_Images/03_kryminalne_pravo_clean.jpg",
+    image: asset("img/practices/03_kryminalne_pravo_clean.jpg"),
     featured: true,
     services: [
       "Захист у кримінальних провадженнях щодо шахрайства, привласнення, розтрати майна та інших економічних правопорушень",
@@ -185,7 +192,7 @@ export const practices: Practice[] = [
     summary:
       "Позасудове врегулювання конфліктів, сприяння досягненню домовленостей та правовий супровід переговорів.",
     icon: "mediation",
-    image: "/img/VR_Law_12_Images/04_mediatsiia_clean.jpg",
+    image: asset("img/practices/04_mediatsiia_clean.jpg"),
     featured: true,
     services: [
       "Сімейна медіація щодо розірвання шлюбу, виховання та утримання дітей, поділу майна",
@@ -203,7 +210,7 @@ export const practices: Practice[] = [
     summary:
       "Захист прав та інтересів у сімейних, майнових і спадкових правовідносинах.",
     icon: "family",
-    image: "/img/VR_Law_12_Images/05_simeine_pravo_clean.jpg",
+    image: asset("img/practices/05_simeine_pravo_clean.jpg"),
     featured: true,
     services: [
       "Розірвання шлюбу та поділ спільного майна подружжя",
@@ -223,7 +230,7 @@ export const practices: Practice[] = [
     summary:
       "Захист прав фізичних осіб і бізнесу у договірних, майнових, житлових та інших спорах.",
     icon: "scale",
-    image: "/img/VR_Law_12_Images/06_hospodarski_spory_clean.jpg",
+    image: asset("img/practices/06_hospodarski_spory_clean.jpg"),
     featured: true,
     services: [
       "Стягнення заборгованості за договорами та іншими зобов’язаннями",
@@ -244,7 +251,7 @@ export const practices: Practice[] = [
     summary:
       "Розроблення договорів, правовий супровід бізнесу та оцінка юридичних ризиків.",
     icon: "briefcase",
-    image: "/img/VR_Law_12_Images/06_hospodarski_spory_clean.jpg",
+    image: asset("img/practices/06_hospodarski_spory_clean.jpg"),
     services: [
       "Розроблення та правова експертиза договорів",
       "Правовий супровід укладення та виконання господарських договорів",
@@ -260,7 +267,7 @@ export const practices: Practice[] = [
     summary:
       "Захист прав та представництво інтересів в Україні незалежно від місця проживання клієнта.",
     icon: "globe",
-    image: "/img/VR_Law_12_Images/02_zakhyst_vlasnosti_clean.jpg",
+    image: asset("img/practices/02_zakhyst_vlasnosti_clean.jpg"),
     services: [
       "Представництво інтересів у майнових, сімейних і спадкових справах в Україні",
       "Визнання та виконання рішень іноземних судів в Україні",
@@ -275,7 +282,7 @@ export const practices: Practice[] = [
     summary:
       "Індивідуальний правовий та документальний супровід на різних етапах підготовки до репатріації.",
     icon: "globe",
-    image: "/img/VR_Law_12_Images/05_simeine_pravo_clean.jpg",
+    image: asset("img/practices/05_simeine_pravo_clean.jpg"),
     /** Перелік послуг очікується від замовниці — тимчасовий плейсхолдер */
     services: [
       "Консультація щодо етапів підготовки до репатріації",

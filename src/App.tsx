@@ -977,7 +977,7 @@ export default function App() {
                       >
                         <div
                           className="practice-media"
-                          style={{ backgroundImage: `url(${practice.image})` }}
+                          style={{ backgroundImage: `url('${practice.image}')` }}
                         >
                           <span className="card-number">{practice.number}</span>
                           <span className="practice-media-frame" aria-hidden="true" />
